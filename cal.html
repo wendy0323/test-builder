@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>데이터 구축 리소스 산정</title>
+</head>
+<body>
+
+    <h1>데이터 구축 리소스 산정</h1>
+
+    <p>전체 작업 건수</p>
+    <input type="number" id="qty" value="1000">
+
+    <p>건당 작업시간(초)</p>
+    <input type="number" id="seconds" value="120">
+
+    <p>1인 일일 순작업시간(시간)</p>
+    <input type="number" id="hours" value="5">
+
+    <p>작업 가능 일수</p>
+    <input type="number" id="days" value="3">
+
+    <p><button onclick="calculate()">계산하기</button></p>
+
+    <h2 id="result">계산 결과</h2>
+
+    <script>
+        function calculate() {
+            let qty = Number(document.getElementById("qty").value);
+            let seconds = Number(document.getElementById("seconds").value);
+            let hours = Number(document.getElementById("hours").value);
+            let days = Number(document.getElementById("days").value);
+
+            if (qty <= 0 || seconds <= 0 || hours <= 0 || days <= 0) {
+                document.getElementById("result").innerText = 
+                    "0보다 큰 값을 입력하세요.";
+                return;
+            }
+
+            let total = qty * seconds / 3600;
+            let people = Math.ceil(total / (hours * days));
+
+            document.getElementById("result").innerText =
+                "작업 공수: " + total.toFixed(1) + "시간 / 필요 인원: " + people + "명";
+        }
+    </script>
+
+</body>
+</html>
